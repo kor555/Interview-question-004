@@ -1,0 +1,12 @@
+FROM golang:1.27.5-alpine
+
+WORKDIR /app
+
+RUN go install github.com/githubnemo/CompileDaemon@latest
+
+COPY go.mod go.sum ./
+RUN go mod download
+
+EXPOSE 8080
+
+ENTRYPOINT ["CompileDaemon", "-directory=/app", "-build=go build -o /tmp/api .", "-command=/tmp/api", "-polling"]
